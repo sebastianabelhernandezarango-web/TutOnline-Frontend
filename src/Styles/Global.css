@@ -1,0 +1,52 @@
+/* Centrar el navbar completamente */
+.navbar {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* Alinear el contenido del contenedor al centro */
+.navbar .container,
+.navbar .container-fluid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px; /* ajusta si deseas más ancho */
+  width: 100%;
+}
+
+/* Quitar márgenes innecesarios del logo */
+.navbar-brand {
+  margin-right: 1rem !important;
+}
+
+/* Ajustar altura del navbar */
+.navbar {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.navbar .nav-link {
+  font-size: 1rem;
+  color: #212529;
+  transition: color 0.3s;
+}
+
+.navbar .nav-link:hover {
+  color: #0d6efd;
+  text-decoration: none;
+}
+
+.navbar .btn {
+  font-weight: 500;
+}
+
+html {
+  scroll-behavior: smooth;
+}

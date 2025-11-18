@@ -1,0 +1,209 @@
+/* === CONTENEDOR GENERAL === */
+.contenedor-tutores {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+    font-family: "Inter", sans-serif;
+    color: #1F2937;
+}
+ 
+/* === TÍTULO === */
+.titulo-busqueda {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    color: #3B5BFF;
+    margin-bottom: 25px;
+}
+ 
+/* === BARRA DE BÚSQUEDA === */
+.barra-busqueda {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto 32px auto;
+    display: block;
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: 1px solid #d1d5db;
+    background: #F8FAFC;
+    font-size: 16px;
+    box-shadow: 0 3px 8px rgb(0 0 0 / 8%);
+    transition: border 0.2s;
+}
+ 
+.barra-busqueda:focus {
+    border: 2px solid #3B5BFF;
+    outline: none;
+}
+ 
+/* === LISTA DE TUTORES === */
+.lista-tutores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 20px;
+}
+ 
+/* === TARJETA === */
+.tarjeta-tutor-nuevo {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s;
+}
+ 
+.tarjeta-tutor-nuevo:hover {
+    transform: translateY(-5px);
+}
+ 
+/* === HEADER DEL TUTOR === */
+/* Aquí se aplica el color dinámico desde React */
+.tutor-header-bg {
+    padding: 18px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid rgba(255, 255, 255, 0.25);
+    transition: background 0.3s ease;
+}
+ 
+.info-principal {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+ 
+/* Avatar de iniciales */
+.avatar-siglas {
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: 700;
+    border-radius: 50%;
+    font-size: 20px;
+    text-transform: uppercase;
+    backdrop-filter: blur(2px);
+}
+ 
+/* Verificado */
+.tag-verificado {
+    background: #22C55E;
+    padding: 3px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    margin-left: 6px;
+}
+ 
+.nombre-verificado h3 {
+    margin: 0;
+    font-size: 18px;
+}
+ 
+/* Stats */
+.stats-precio {
+    text-align: right;
+}
+ 
+.calificacion-header {
+    font-size: 14px;
+}
+ 
+.precio-header {
+    background: #FACC15;
+    padding: 4px 8px;
+    border-radius: 8px;
+    color: #1F2937;
+    font-weight: 600;
+}
+ 
+/* === CUERPO === */
+.tutor-body-content {
+    padding: 16px 20px;
+}
+ 
+.descripcion-tarjeta {
+    font-size: 14px;
+    margin-bottom: 12px;
+    color: #374151;
+}
+ 
+/* Chips */
+.chips-materias {
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+ 
+.chip {
+    padding: 6px 10px;
+    background: #A78BFA;
+    color: white;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 500;
+}
+ 
+/* Iconos info */
+.info-iconos {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    color: #6B7280;
+    font-size: 14px;
+}
+ 
+/* === BOTONES === */
+.botones-tarjeta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+ 
+.btn-chat {
+    padding: 8px 14px;
+    border: none;
+    background: #60A5FA;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+ 
+.btn-chat:hover {
+    background: #3B82F6;
+}
+ 
+.btn-reservar-tarjeta {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    background: #3B5BFF;
+    transition: 0.2s;
+}
+ 
+.btn-reservar-tarjeta:hover {
+    background: #1E3A8A;
+}
+ 
+.btn-favorito-tarjeta {
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: #F3F4F6;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+ 
+.btn-favorito-tarjeta:hover {
+    background: #E5E7EB;
+}
+ 
