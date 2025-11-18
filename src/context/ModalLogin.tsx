@@ -1,16 +1,10 @@
 // ====== TIPADO GLOBAL DE USUARIO ======
-export interface User {
-  name: string;
-  email: string;
-  role: "STUDENT" | "TUTOR";
-  [key: string]: unknown;
-}
- 
 import React, { useState } from "react";
 import { Modal, Button, Form } from "react-bootstrap";
 import { FaGoogle, FaFacebook, FaEye, FaEyeSlash } from "react-icons/fa";
 import type { LoginForm } from "../api/authService";
 import { loginUser } from "../api/authService";
+import type { User } from "../types/user";
  
 interface ModalLoginProps {
   show: boolean;
@@ -40,17 +34,19 @@ const ModalLogin: React.FC<ModalLoginProps> = ({
       const response = await loginUser(formData);
  
       if (
-        response.user &&
-        typeof response.user.name === "string" &&
-        typeof response.user.email === "string" &&
-        (response.user.role === "STUDENT" || response.user.role === "TUTOR")
-      ) {
-        const { name, email, role, ...rest } = response.user;
-        setUser({ name, email, role, ...rest });
-        setShow(false);
-      } else {
-        throw new Error("Datos de usuario inválidos");
-      }
+  response.user &&
+  typeof response.user.id === "string" &&
+  typeof response.user.name === "string" &&
+  typeof response.user.email === "string" &&
+  (response.user.role === "STUDENT" || response.user.role === "TUTOR")
+) {
+  const { id, name, email, role, ...rest } = response.user;
+  setUser({ id, name, email, role, ...rest }); // ahora incluye id
+  setShow(false);
+} else {
+  throw new Error("Datos de usuario inválidos");
+}
+
     } catch (error: unknown) {
       alert(
         error instanceof Error

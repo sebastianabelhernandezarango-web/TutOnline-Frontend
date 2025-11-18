@@ -39,7 +39,7 @@ export function useGemini() {
       const botMsg = { sender: "bot", text: botText };
       setMessages(prev => [...prev, botMsg]);
  
-    } catch (_err) {
+    } catch  {
       setMessages(prev => [
         ...prev,
         { sender: "bot", text: "Error conectando con Google AI." }

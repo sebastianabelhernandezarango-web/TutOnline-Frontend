@@ -1,4 +1,4 @@
-import type { User } from "../context/ModalLogin";
+import type { User } from "../types/user";
 import "../Styles/Dashboard.css";
 import { useState } from "react";
 

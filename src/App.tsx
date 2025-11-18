@@ -1,5 +1,6 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import { useState } from "react";
+
 import Navbar from "./components/NavBar";
 import LandingPage from "./Pages/LandingPage";
 import BusquedaTutores from "./Pages/BusquedaTutores";
@@ -7,14 +8,16 @@ import MapasTutores from "./Pages/MapasTutores";
 import Reserva from "./Pages/Reserva";
 import PerfilTutor from "./Pages/PerfilTutor";
 import Dashboard from "./Pages/dashboard";
- 
-import type { User } from "./context/ModalLogin";
- 
+
+import type { User } from "./types/user";
+import ModalLogin from "./context/ModalLogin";
+import ModalRegister from "./context/ModalRegister";
+
 function App() {
   const [user, setUser] = useState<User | null>(null);
   const [showLogin, setShowLogin] = useState(false);
   const [showRegister, setShowRegister] = useState(false);
- 
+
   return (
     <Router>
       <Navbar
@@ -25,25 +28,47 @@ function App() {
         showRegister={showRegister}
         setShowRegister={setShowRegister}
       />
- 
+
       <Routes>
+        <Route path="/" element={<LandingPage user={user} setShowLogin={setShowLogin} />} />
+
+        {/* Rutas privadas */}
         <Route
-          path="/"
-          element={<LandingPage user={user} setShowLogin={setShowLogin} />}
+          path="/dashboard"
+          element={user ? <Dashboard user={user} /> : <Navigate to="/" />}
         />
- 
-        {user && (
-          <>
-            <Route path="/dashboard" element={<Dashboard user={user} />} />
-            <Route path="/busqueda" element={<BusquedaTutores />} />
-            <Route path="/mapas-tutores" element={<MapasTutores />} />
-            <Route path="/reserva" element={<Reserva />} />
-            <Route path="/perfil-tutor" element={<PerfilTutor />} />
-          </>
-        )}
+        <Route
+          path="/busqueda"
+          element={user ? <BusquedaTutores /> : <Navigate to="/" />}
+        />
+        <Route
+          path="/mapas-tutores"
+          element={user ? <MapasTutores /> : <Navigate to="/" />}
+        />
+        <Route
+          path="/reserva"
+          element={user ? <Reserva /> : <Navigate to="/" />}
+        />
+        <Route
+          path="/perfil-tutor"
+          element={user ? <PerfilTutor /> : <Navigate to="/" />}
+        />
       </Routes>
+
+      {/* Modales */}
+      <ModalLogin
+        show={showLogin}
+        setShow={setShowLogin}
+        setShowRegister={setShowRegister}
+        setUser={setUser}
+      />
+      <ModalRegister
+        show={showRegister}
+        setShow={setShowRegister}
+        switchToLogin={() => setShowLogin(true)}
+      />
     </Router>
   );
 }
- 
+
 export default App;

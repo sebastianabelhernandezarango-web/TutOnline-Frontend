@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button } from "react-bootstrap";
 import ModalLogin from "../context/ModalLogin";
-import type { User } from "../context/ModalLogin";
+import type { User } from "../types/user";
 import ModalRegister from "../context/ModalRegister";
 import IAChatWidget from "../components/AIChatWidget";
  

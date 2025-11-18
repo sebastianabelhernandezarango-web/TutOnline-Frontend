@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import DashboardStudent from "../components/dashboardStudent";
 import DashboardTutor from "../components/dashboardTutor";
 import { getStudentDashboard, getTutorDashboard } from "../api/dashboardService";
-import type { User } from "../context/ModalLogin";
+import type { User } from "../types/user";
 import type { DashboardStudentData } from "../components/dashboardStudent";
 import type { DashboardTutorData } from "../components/dashboardTutor";
 

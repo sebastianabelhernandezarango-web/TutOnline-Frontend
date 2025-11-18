@@ -1,330 +1,235 @@
-/* ReservaClase.css */
-
+/* ============================
+   PALETA DE COLORES
+   ============================ */
 :root {
-  /* Variables de color basadas en la imagen */
-  --color-primary: #f69435; /* Naranja del botón */
-  --color-text-dark: #333;
-  --color-text-light: #666;
-  --color-border: #eee;
-  --color-bg-light: #f9f9f9;
-  --color-selected-bg: #e6f7ff; /* Fondo claro para fecha seleccionada */
-  --color-selected-border: #1890ff; /* Borde para fecha seleccionada */
-  --color-green-note: #52c41a; /* Verde para las notas de seguridad/cancelación */
+  --primary: #3b82f6;             /* Azul vivo */
+  --primary-dark: #2563eb;        /* Azul más fuerte */
+  --gradient-primary: linear-gradient(90deg, #3b82f6, #6366f1);
+  --gradient-secondary: linear-gradient(90deg, #f97316, #facc15);
+  --text-dark: #1f2937;
+  --text-light: #6b7280;
+  --bg-light: #ffffff;
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
-
+ 
+/* CONTENEDOR PRINCIPAL */
 .reserva-container {
-  font-family: Arial, sans-serif;
-  padding: 20px;
   max-width: 1200px;
   margin: 0 auto;
-  background-color: white; /* Aseguramos un fondo blanco para el contenido */
+  padding: 20px;
+  font-family: 'Inter', sans-serif;
+  color: var(--text-dark);
 }
-
-/* --- Placeholders / Top Bar (Para simular la barra superior) --- */
-.top-bar-placeholder {
-    height: 50px; /* Altura de una barra de navegación típica */
-    /* Estilos opcionales para visualización */
-    /* border-bottom: 1px solid #ddd; */
-    /* margin-bottom: 20px; */
-}
-
-
-/* --- Encabezado General --- */
+ 
+/* HEADER */
 .reserva-header {
   display: flex;
   align-items: center;
-  margin-bottom: 20px;
-  /* El título ya no está centrado en la segunda imagen, lo quitamos */
+  margin-bottom: 25px;
 }
-
+ 
 .back-button {
+  margin-right: 15px;
+  padding: 6px 10px;
   background: none;
   border: none;
-  color: var(--color-text-dark);
   font-size: 16px;
   cursor: pointer;
-  padding: 5px 10px;
-  margin-right: 15px;
-  display: flex; /* Para centrar el texto con el icono si tuviéramos uno */
-  align-items: center;
+  color: var(--primary-dark);
+  font-weight: 600;
 }
-
+ 
+.back-button:hover {
+  text-decoration: underline;
+}
+ 
 .header-title {
-  font-size: 24px;
-  font-weight: bold;
-  /* Eliminado el display: none o float para el título en la segunda imagen */
+  font-size: 26px;
+  font-weight: 700;
+  background: var(--gradient-primary);
+  background-clip: text;  
+  -webkit-background-clip: text;
+  color: transparent;
 }
-
-/* --- Contenido Principal (Flexbox) --- */
+ 
+/* LAYOUT PRINCIPAL */
 .reserva-main-content {
   display: flex;
-  gap: 30px; /* Espacio entre las columnas */
+  gap: 25px;
 }
-
-/* Columna de Detalles (Ocupa más espacio) */
+ 
+/* COLUMNA IZQUIERDA */
 .reserva-details-column {
-  flex: 3; /* Asigna 3 partes del espacio */
-}
-
-/* Columna de Resumen (Ocupa menos espacio) */
-.reserva-summary-column {
-  flex: 2; /* Asigna 2 partes del espacio */
-}
-
-/* --- Sección Información del Tutor --- */
-.tutor-info {
+  flex: 2;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--color-border);
-  padding-bottom: 15px;
-  margin-bottom: 20px;
+  flex-direction: column;
+  gap: 25px;
 }
-
+ 
+/* TARJETA BASE */
+.tutor-info,
+.date-time-selector,
+.class-details,
+.summary-box {
+  background: var(--bg-light);
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: var(--shadow-soft);
+}
+ 
+/* INFO DEL TUTOR */
 .tutor-profile {
   display: flex;
   align-items: center;
-  gap: 15px;
 }
-
+ 
 .tutor-image {
-  width: 50px;
-  height: 50px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   object-fit: cover;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.25);
 }
-
+ 
 .tutor-name {
-  margin: 0;
-  font-size: 18px;
+  font-size: 20px;
+  margin-bottom: 4px;
+  font-weight: 700;
 }
-
-.tutor-profession, .tutor-rating {
-  margin: 0;
-  color: var(--color-text-light);
+ 
+.tutor-profession {
   font-size: 14px;
+  color: var(--text-light);
 }
-
+ 
+.tutor-rating {
+  font-size: 14px;
+  margin-top: 4px;
+  font-weight: 600;
+  color: #f59e0b; /* Estrella color dorado */
+}
+ 
 .tutor-price {
-  font-size: 18px; /* Más pequeño que el diseño original para encajar la frase 'por hora' */
-  font-weight: bold;
-  color: var(--color-text-dark);
+  margin-top: 12px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary-dark);
 }
-
-/* --- Selector de Fecha y Hora --- */
-.date-time-selector, .class-details {
-  margin-bottom: 30px;
+ 
+/* CALENDARIO */
+.date-time-selector h4,
+.class-details h4 {
+  font-weight: 700;
+  background: var(--gradient-primary);
+  background-clip: text;  
+  -webkit-background-clip: text;
+  color: transparent;
 }
-
-.date-time-selector h4, .class-details h4 {
-  font-size: 16px;
-  font-weight: bold;
-  margin-bottom: 15px;
-}
-
-.calendar-controls {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 15px;
-  padding: 5px 0;
-}
-
-.current-month {
-  font-weight: bold;
-  font-size: 16px;
-  color: var(--color-text-dark);
-}
-
-.control-button {
-  background: none;
-  border: none;
-  color: var(--color-text-dark);
-  cursor: pointer;
-  padding: 5px;
-  font-size: 16px;
-}
-
-.date-picker {
-  display: flex;
-  justify-content: space-between;
-  gap: 5px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--color-border);
-  margin-bottom: 20px;
-}
-
-.date-item {
+ 
+/* DETALLES DE LA CLASE */
+.detail-item {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding: 8px 3px;
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-  cursor: pointer;
-  width: calc(100% / 7 - 5px); /* Distribución uniforme */
-  transition: all 0.2s;
+  margin-bottom: 15px;
 }
-
-.date-item:hover {
-  background-color: var(--color-bg-light);
-}
-
-.date-item.selected {
-  border-color: var(--color-selected-border);
-  background-color: var(--color-selected-bg);
-  box-shadow: 0 0 0 1px var(--color-selected-border) inset;
-}
-
-.date-item.disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-    background-color: #f7f7f7;
-}
-
-.date-day {
-  font-size: 12px;
-  color: var(--color-text-light);
-  margin-bottom: 2px;
-}
-
-.date-num {
-  font-size: 16px; /* Más ajustado al wireframe */
-  font-weight: bold;
-  color: var(--color-text-dark);
-}
-
-.date-month {
-    font-size: 10px;
-    color: var(--color-text-light);
-    margin-top: 2px;
-}
-
-/* --- Detalles de la Clase (Formulario) --- */
-.detail-item {
-  margin-bottom: 20px;
-}
-
+ 
 .detail-item label {
-  display: block;
-  font-size: 14px;
-  color: var(--color-text-light);
   margin-bottom: 5px;
+  font-weight: 600;
 }
-
-.detail-item select, .detail-item textarea {
-  width: 100%;
+ 
+select,
+textarea {
   padding: 10px;
-  border: 1px solid var(--color-border);
-  border-radius: 4px;
-  font-size: 16px;
-  box-sizing: border-box; /* Incluye padding y borde en el ancho */
-  background-color: white;
+  border-radius: 10px;
+  border: 1.5px solid #d1d5db;
+  font-size: 14px;
+  transition: 0.2s;
 }
-
-.detail-item textarea {
+ 
+select:focus,
+textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.25);
+}
+ 
+textarea {
+  min-height: 70px;
   resize: vertical;
-  min-height: 80px;
 }
-
+ 
+/* RADIO */
 .radio-group {
-    display: flex;
-    gap: 20px;
-    padding: 10px 0;
+  display: flex;
+  gap: 20px;
 }
-
-.radio-option {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 16px;
-    color: var(--color-text-dark);
+ 
+.radio-option input {
+  accent-color: var(--primary-dark);
 }
-
-/* --- Resumen de Reserva (Columna Derecha) --- */
-.summary-box {
-  background-color: white; /* Fondo blanco */
-  padding: 20px;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Sombra más pronunciada para destacar */
-  position: sticky; 
-  top: 20px;
+ 
+/* COLUMNA DERECHA (RESUMEN) */
+.reserva-summary-column {
+  flex: 1.2;
 }
-
+ 
 .summary-box h4 {
-  font-size: 18px;
-  font-weight: bold;
-  margin-bottom: 20px;
+  margin-bottom: 15px;
+  font-weight: 700;
+  background: var(--gradient-primary);
+  background-clip: text;  
+  -webkit-background-clip: text;
+  color: transparent;
 }
-
+ 
 .summary-line {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 10px;
-  font-size: 14px;
-  color: var(--color-text-light);
+  padding: 8px 0;
+  color: var(--text-dark);
 }
-
+ 
 .summary-total {
   display: flex;
   justify-content: space-between;
+  font-size: 20px;
   margin-top: 15px;
-  padding-top: 15px;
-  border-top: 1px solid var(--color-border);
-  font-size: 22px; /* Un poco más grande para el total */
-  font-weight: bold;
-  color: var(--color-text-dark);
+  font-weight: 800;
+  color: var(--primary-dark);
 }
-
-.security-note, .cancellation-note {
-  margin-top: 15px;
-  font-size: 12px;
-  color: var(--color-green-note); /* Verde para las notas */
-  line-height: 1.4;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-/* Se puede añadir un icono de candado o similar para la nota de seguridad si se usan iconos */
-
+ 
+/* BOTÓN CONFIRMAR */
 .confirm-button {
   width: 100%;
-  background-color: var(--color-primary);
-  color: white;
-  border: none;
-  padding: 12px;
-  border-radius: 4px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
   margin-top: 20px;
-  transition: background-color 0.3s;
+  padding: 14px 0;
+  border: none;
+  border-radius: 12px;
+  font-size: 17px;
+  cursor: pointer;
+  font-weight: 700;
+  background: var(--gradient-primary);
+  color: white;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+  transition: 0.2s;
 }
-
+ 
 .confirm-button:hover {
-  background-color: #e08329; /* Tono más oscuro de naranja */
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35);
 }
-
+ 
 .terms-note {
-  font-size: 12px;
-  color: var(--color-text-light);
-  margin-top: 15px;
   text-align: center;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--text-light);
 }
-
-.terms-note a {
-    color: var(--color-text-light);
-    text-decoration: underline;
+ 
+/* RESPONSIVE */
+@media (max-width: 850px) {
+  .reserva-main-content {
+    flex-direction: column;
+  }
 }
-
-/* Responsive (Opcional) */
-@media (max-width: 900px) {
-    .reserva-main-content {
-        flex-direction: column;
-    }
-    .reserva-summary-column {
-        position: static;
-        top: auto;
-    }
-}
+ 

@@ -1,235 +1,284 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import '../Styles/ReservaClase.css'; 
-
+import Calendar from 'react-calendar';
+import 'react-calendar/dist/Calendar.css';
+import '../Styles/ReservaClase.css';
+ 
+type BackendTutor = {
+  id?: string;
+  name?: string;
+  email?: string;
+  especialidades?: string[];
+  description?: string;
+  price_per_hour?: number | string;
+  rating?: number | string;
+  reviews_count?: number | string;
+  experience_years?: number;
+  location?: string;
+  disponibilidad?: string[];
+  verified?: boolean;
+ 
+  // posibles campos alternativos:
+  nombre?: string;
+  especialidad?: string;
+  calificacion?: number | string;
+  resenasCount?: number | string;
+  imagen?: string;
+  precioHora?: number | string;
+};
+ 
 interface LocationState {
-  tutorAReservar: Tutor;
+  tutorAReservar?: BackendTutor;
 }
 
-interface Tutor {
-  nombre: string;
-  especialidad: string;
-  calificacion: number;
-  resenasCount: number;
-  imagen: string;
-  precioHora: number;
-}
-
-interface CalendarDate {
-  key: string;
-  dia: string;
-  fecha: string; 
-  seleccionado: boolean;
-  habilitado: boolean;
-}
-
-const initialDates: CalendarDate[] = [
-  { key: '18', dia: 'Sab', fecha: '18 oct', seleccionado: true, habilitado: true },
-  { key: '19', dia: 'Dom', fecha: '19 oct', seleccionado: false, habilitado: true },
-  { key: '20', dia: 'Lun', fecha: '20 oct', seleccionado: false, habilitado: true },
-  { key: '21', dia: 'Mar', fecha: '21 oct', seleccionado: false, habilitado: true },
-  { key: '22', dia: 'Mié', fecha: '22 oct', seleccionado: false, habilitado: true },
-  { key: '23', dia: 'Jue', fecha: '23 oct', seleccionado: false, habilitado: true },
-  { key: '24', dia: 'Vie', fecha: '24 oct', seleccionado: false, habilitado: true },
-];
-
-const duraciones = [
-  { label: '30 min', valor: 30 },
-  { label: '60 min (1 hora)', valor: 60 },
-  { label: '90 min', valor: 90 },
-  { label: '120 min (2 horas)', valor: 120 },
-];
-
+ 
 const Reserva: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
+ 
+  const incoming = (location.state as LocationState)?.tutorAReservar;
 
-  // ✅ Hooks siempre antes de condiciones
-  const [fechasCalendario, setFechasCalendario] = useState<CalendarDate[]>(initialDates);
+    // Estados
+  const [selectedDate, setSelectedDate] = useState<Date>(new Date());
   const [duracionSeleccionada, setDuracionSeleccionada] = useState<number>(60);
   const [notasClase, setNotasClase] = useState<string>('');
   const [modalidadClase, setModalidadClase] = useState<string>('Online');
-
-  const tutor = (location.state as LocationState)?.tutorAReservar;
-
-  // ✅ Maneja redirección con useEffect
+  
+ 
   useEffect(() => {
-    if (!tutor) {
-      navigate('/busqueda');
+    if (!incoming) {
+      const t = setTimeout(() => navigate('/busqueda'), 200);
+      return () => clearTimeout(t);
     }
-  }, [tutor, navigate]);
-
-  if (!tutor) {
-    return <div className="reserva-container">Redirigiendo...</div>;
+  }, [incoming, navigate]);
+ 
+  if (!incoming) {
+    return <div className="reserva-container">Redirigiendo a búsqueda...</div>;
   }
-
-  const precioBasePorMinuto = tutor.precioHora / 60;
+ 
+  // Normalización de datos
+  const tutor = {
+    name: incoming.name ?? incoming.nombre ?? 'Profesor',
+ 
+    specialty:
+      incoming.especialidad
+        ? String(incoming.especialidad)
+        : incoming.especialidades?.[0] ?? 'General',
+ 
+    rating: Number(incoming.rating ?? incoming.calificacion ?? 0),
+    reviews_count: Number(incoming.reviews_count ?? incoming.resenasCount ?? 0),
+ 
+    image_url: incoming.imagen ?? '',
+ 
+    price_per_hour: Number(incoming.price_per_hour ?? incoming.precioHora ?? 0),
+  };
+ 
+  // Precios
+  const precioBasePorMinuto = tutor.price_per_hour / 60 || 0;
   const precioClase = precioBasePorMinuto * duracionSeleccionada;
   const tarifaPlataforma = 2.5;
   const totalPagar = precioClase + tarifaPlataforma;
-
-  const handleDateSelect = (selectedKey: string) => {
-    setFechasCalendario(prevDates =>
-      prevDates.map(date => ({
-        ...date,
-        seleccionado: date.key === selectedKey,
-      }))
+ 
+  const fechaSeleccionadaTexto = selectedDate
+    ? selectedDate.toLocaleDateString('es-ES', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long'
+      })
+    : '';
+ 
+  // Confirmar reserva
+  const handleConfirm = async () => {
+    const payload = {
+      tutorName: tutor.name,
+      tutorSpecialty: tutor.specialty,
+      price_per_hour: tutor.price_per_hour,
+      date: selectedDate.toISOString(),
+      duration_min: duracionSeleccionada,
+      modalidad: modalidadClase,
+      notas: notasClase,
+    };
+ 
+    console.log('Payload reserva:', payload);
+ 
+    alert(
+      `Reserva creada (simulada) con ${tutor.name} el ${fechaSeleccionadaTexto} — total $${totalPagar.toFixed(2)}`
     );
   };
-
-  const fechaSeleccionada = fechasCalendario.find(date => date.seleccionado);
-
+ 
   return (
     <div className="reserva-container">
-      <div className="top-bar-placeholder"></div>
-
       <header className="reserva-header">
-        <button className="back-button" onClick={() => navigate(-1)}>{'<'} Volver</button>
+        <button className="back-button" onClick={() => navigate(-1)}>
+          {'<'} Volver
+        </button>
         <h2 className="header-title">Reservar Clase</h2>
       </header>
-
+ 
       <div className="reserva-main-content">
-        {/* Columna Izquierda */}
+        {/* Columna izquierda */}
         <div className="reserva-details-column">
+          {/* Tutor info */}
           <section className="tutor-info">
             <div className="tutor-profile">
-              <img 
-                src={tutor.imagen || 'placeholder.jpg'}
-                alt={`Foto de ${tutor.nombre}`} 
-                className="tutor-image" 
-              />
-              <div>
-                <h3 className="tutor-name">{tutor.nombre}</h3>
-                <p className="tutor-profession">Profesora de {tutor.especialidad}</p>
-                <p className="tutor-rating">⭐ {tutor.calificacion.toFixed(1)} ({tutor.resenasCount} reviews)</p>
+              {tutor.image_url ? (
+                <img src={tutor.image_url} alt={tutor.name} className="tutor-image" />
+              ) : (
+                <div
+                  style={{
+                    width: 50,
+                    height: 50,
+                    borderRadius: '50%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    background: '#ddd',
+                    fontWeight: 700,
+                    fontSize: 18,
+                    color: '#333'
+                  }}
+                >
+                  {tutor.name
+                    .split(' ')
+                    .map((n) => n[0])
+                    .slice(0, 2)
+                    .join('')
+                    .toUpperCase()}
+                </div>
+              )}
+ 
+              <div style={{ marginLeft: 12 }}>
+                <h3 className="tutor-name">{tutor.name}</h3>
+                <p className="tutor-profession">Profesor de {tutor.specialty}</p>
+                <p className="tutor-rating">
+                  ⭐ {Number(tutor.rating).toFixed(1)} ({tutor.reviews_count})
+                </p>
               </div>
             </div>
-            <p className="tutor-price">${tutor.precioHora.toFixed(2)} por hora</p>
+ 
+            <p className="tutor-price">
+              ${Number(tutor.price_per_hour).toFixed(2)} por hora
+            </p>
           </section>
-          
+ 
+          {/* Calendario */}
           <section className="date-time-selector">
-            <h4>Seleccionar Fecha y Hora</h4>
-            <div className="calendar-controls">
-              <button className="control-button">{'<'} Anterior</button>
-              <span className="current-month">octubre de 2025</span>
-              <button className="control-button">Siguiente {'>'}</button>
-            </div>
-            <div className="date-picker">
-              {fechasCalendario.map((item) => (
-                <div 
-                  key={item.key} 
-                  className={`date-item ${item.seleccionado ? 'selected' : ''} ${!item.habilitado ? 'disabled' : ''}`}
-                  onClick={() => item.habilitado && handleDateSelect(item.key)}
-                >
-                  <span className="date-day">{item.dia}</span>
-                  <span className="date-num">{item.key}</span>
-                  <span className="date-month" style={{fontSize: '10px'}}>{item.fecha.split(' ')[1]}</span>
-                </div>
-              ))}
+            <h4>Seleccionar Fecha</h4>
+            <div className="calendar-wrapper">
+              <Calendar
+                onChange={(value) => setSelectedDate(value as Date)}
+                value={selectedDate}
+                minDate={new Date()}
+                locale="es-ES"
+              />
             </div>
           </section>
-
+ 
+          {/* Detalles de clase */}
           <section className="class-details">
             <h4>Detalles de la Clase</h4>
+ 
             <div className="detail-item">
-              <label htmlFor="duration-select">Duración de la clase</label>
-              <select 
-                id="duration-select" 
+              <label htmlFor="duration-select">Duración</label>
+              <select
+                id="duration-select"
                 value={duracionSeleccionada}
-                onChange={(e) => setDuracionSeleccionada(parseInt(e.target.value))}
+                onChange={(e) => setDuracionSeleccionada(Number(e.target.value))}
               >
-                {duraciones.map(d => (
-                  <option key={d.valor} value={d.valor}>
-                    {d.label} - ${((tutor.precioHora/60) * d.valor).toFixed(2)}
-                  </option>
-                ))}
+                <option value={30}>
+                  30 min - ${(precioBasePorMinuto * 30).toFixed(2)}
+                </option>
+                <option value={60}>
+                  60 min - ${(precioBasePorMinuto * 60).toFixed(2)}
+                </option>
+                <option value={90}>
+                  90 min - ${(precioBasePorMinuto * 90).toFixed(2)}
+                </option>
+                <option value={120}>
+                  120 min - ${(precioBasePorMinuto * 120).toFixed(2)}
+                </option>
               </select>
             </div>
-
+ 
             <div className="detail-item">
-              <label>Modalidad de clase</label>
+              <label>Modalidad</label>
               <div className="radio-group">
                 <label className="radio-option">
-                  <input 
-                    type="radio" 
-                    name="modalidad" 
-                    value="Online" 
+                  <input
+                    type="radio"
+                    name="modalidad"
+                    value="Online"
                     checked={modalidadClase === 'Online'}
-                    onChange={(e) => setModalidadClase(e.target.value)}
+                    onChange={() => setModalidadClase('Online')}
                   />
-                  Clase Online
+                  Online
                 </label>
                 <label className="radio-option">
-                  <input 
-                    type="radio" 
-                    name="modalidad" 
-                    value="Presencial" 
+                  <input
+                    type="radio"
+                    name="modalidad"
+                    value="Presencial"
                     checked={modalidadClase === 'Presencial'}
-                    onChange={(e) => setModalidadClase(e.target.value)}
+                    onChange={() => setModalidadClase('Presencial')}
                   />
-                  Presencial (si aplica)
+                  Presencial
                 </label>
               </div>
             </div>
-
+ 
             <div className="detail-item">
-              <label htmlFor="notes-textarea">Notas para el tutor (opcional)</label>
+              <label htmlFor="notes-textarea">Notas (opcional)</label>
               <textarea
                 id="notes-textarea"
-                placeholder="Describe qué temas te gustaría cubrir..."
                 value={notasClase}
                 onChange={(e) => setNotasClase(e.target.value)}
+                placeholder="Qué te gustaría trabajar en la clase..."
               />
             </div>
           </section>
         </div>
-
-        {/* Columna Derecha */}
-<div className="reserva-summary-column">
-  <div className="summary-box">
-      <h4>Resumen de Reserva</h4>
-      
-      <div className="summary-line">
-          <span>Clase ({duracionSeleccionada}min):</span>
-          <span>${precioClase.toFixed(2)}</span>
-      </div>
-      
-      <div className="summary-line">
-          <span>Tarifa de plataforma:</span>
-          <span>${tarifaPlataforma.toFixed(2)}</span>
-      </div>
-
-      {/* 🔹 NUEVA LÍNEA: muestra la fecha seleccionada */}
-      <div className="summary-line">
-          <span>Fecha:</span>
-          <span>{fechaSeleccionada ? fechaSeleccionada.fecha : "Selecciona una fecha"}</span>
-      </div>
-
-      <div className="summary-total">
-          <span>Total:</span>
-          <span>${totalPagar.toFixed(2)}</span>
-      </div>
-
-      <p className="security-note">
-          🔒 Pago seguro proporcionado.
-      </p>
-      <p className="cancellation-note">
-          Cancelación gratuita hasta **24h** antes.
-      </p>
-
-      <button className="confirm-button">
-          Confirmar Reserva
-      </button>
-      
-      <p className="terms-note">
-          Al confirmar, aceptas nuestros <a href="#">términos de servicio</a> y <a href="#">política de cancelación</a>.
-      </p>
+ 
+        {/* Columna derecha */}
+        <div className="reserva-summary-column">
+          <div className="summary-box">
+            <h4>Resumen de Reserva</h4>
+ 
+            <div className="summary-line">
+              <span>Fecha:</span>
+              <span>{fechaSeleccionadaTexto}</span>
+            </div>
+ 
+            <div className="summary-line">
+              <span>Duración:</span>
+              <span>{duracionSeleccionada} min</span>
+            </div>
+ 
+            <div className="summary-line">
+              <span>Clase:</span>
+              <span>${precioClase.toFixed(2)}</span>
+            </div>
+ 
+            <div className="summary-line">
+              <span>Tarifa plataforma:</span>
+              <span>${tarifaPlataforma.toFixed(2)}</span>
+            </div>
+ 
+            <div className="summary-total">
+              <span>Total:</span>
+              <span>${totalPagar.toFixed(2)}</span>
+            </div>
+ 
+            <button className="confirm-button" onClick={handleConfirm}>
+              Confirmar Reserva
+            </button>
+            <p className="terms-note">
+              Al confirmar aceptas los términos y condiciones.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-</div>
-
   );
 };
-
+ 
 export default Reserva;

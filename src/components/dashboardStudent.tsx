@@ -1,7 +1,12 @@
 import "../Styles/Dashboard.css";
-import type { User } from "../context/ModalLogin";
+import type { User } from "../types/user";
 import { useState } from "react";
+import { BuscarPanel } from "../components/Dashboard/buscarPanel";
+import { MensajesPanel } from "../components/Dashboard/mensajePanel";
+import { CalendarioPanel } from "../components/Dashboard/calendarioPanel";
 
+
+/* ------------------- TIPOS ------------------- */
 export interface Reserva {
   id: string;
   tutor_name: string;
@@ -34,20 +39,25 @@ interface Props {
   dashboardData: DashboardStudentData;
 }
 
+/* ------------------ COMPONENTE PRINCIPAL ------------------ */
 export default function DashboardStudent({ user, dashboardData }: Props) {
-  const reservas = dashboardData.reservas;
-  const historial = dashboardData.historial;
-  const [modalReserva, setModalReserva] = useState<Reserva | null>(null);
+  const { reservas, historial } = dashboardData;
 
-  const progreso = historial.reduce((acc: number, item: HistorialItem) => acc + item.total, 0);
+  const [modalReserva, setModalReserva] = useState<Reserva | null>(null);
+  const [activePanel, setActivePanel] = useState<"buscar" | "mensajes" | "calendario" | "configuracion" | null>(null);
+
+  const progreso = historial.reduce((acc, item) => acc + item.total, 0);
 
   const openModal = (reserva: Reserva) => setModalReserva(reserva);
   const closeModal = () => setModalReserva(null);
 
+  // Aseguramos que user.id no sea null ni undefined
+  const studentId = user.id ?? "";
+
   return (
     <div className="dashboard-student container-fluid">
       <div className="row">
-        {/* SIDEBAR IZQUIERDO */}
+        {/* ---------------- SIDEBAR IZQUIERDO ---------------- */}
         <aside className="col-lg-3 col-md-4 sidebar">
           <div className="profile-card">
             <img src="/img/student-profile.jpg" alt="Foto" className="profile-img" />
@@ -56,26 +66,30 @@ export default function DashboardStudent({ user, dashboardData }: Props) {
             <span className="plan-badge">Plan Básico</span>
           </div>
 
+          {/* -------- MENÚ LATERAL FUNCIONAL -------- */}
           <nav className="menu mt-4">
             <ul>
               <li className="active">Inicio</li>
-              <li>Buscar</li>
-              <li>Mensajes <span className="badge">3</span></li>
-              <li>Calendario <span className="badge">2</span></li>
-              <li>Configuración</li>
+              <li onClick={() => setActivePanel("buscar")}>Buscar</li>
+              <li onClick={() => setActivePanel("mensajes")}>Mensajes <span className="badge">3</span></li>
+              <li onClick={() => setActivePanel("calendario")}>Calendario <span className="badge">2</span></li>
+              <li onClick={() => setActivePanel("configuracion")}>Configuración</li>
             </ul>
           </nav>
 
           <div className="progress-card mt-4">
             <h6>Progreso del mes</h6>
             <div className="progress">
-              <div className="progress-bar" style={{ width: `${Math.min(100, progreso * 10)}%` }}></div>
+              <div
+                className="progress-bar"
+                style={{ width: `${Math.min(100, progreso * 10)}%` }}
+              ></div>
             </div>
             <small>{reservas.length} / 10 clases completadas</small>
           </div>
         </aside>
 
-        {/* FEED CENTRAL */}
+        {/* ---------------- FEED CENTRAL ---------------- */}
         <main className="col-lg-6 col-md-8 feed">
           <div className="post-box mb-4">
             <div className="post-input">
@@ -84,7 +98,7 @@ export default function DashboardStudent({ user, dashboardData }: Props) {
             </div>
           </div>
 
-          {reservas.map((r: Reserva) => (
+          {reservas.map((r) => (
             <div key={r.id} className="post-card">
               <div className="post-header">
                 <div className="user-avatar">MG</div>
@@ -104,7 +118,7 @@ export default function DashboardStudent({ user, dashboardData }: Props) {
           ))}
         </main>
 
-        {/* SIDEBAR DERECHO */}
+        {/* ---------------- SIDEBAR DERECHO ---------------- */}
         <aside className="col-lg-3 col-md-12 rightbar">
           <div className="card sugeridos">
             <h5>🎓 Tutores sugeridos</h5>
@@ -122,7 +136,18 @@ export default function DashboardStudent({ user, dashboardData }: Props) {
         </aside>
       </div>
 
-      {/* MODAL DE RESERVA */}
+      {/* ---------------- MODAL UNIVERSAL DEL MENÚ ---------------- */}
+      {activePanel && (
+        <div className="modal big-modal">
+          <button className="close-btn" onClick={() => setActivePanel(null)}>✖</button>
+
+          {activePanel === "buscar" && <BuscarPanel />}
+          {activePanel === "mensajes" && <MensajesPanel studentId={studentId} />}
+          {activePanel === "calendario" && <CalendarioPanel studentId={studentId} />}
+        </div>
+      )}
+
+      {/* -------------- MODAL DE RESERVA INDIVIDUAL -------------- */}
       {modalReserva && (
         <div className="modal">
           <h2>Detalles de la clase</h2>

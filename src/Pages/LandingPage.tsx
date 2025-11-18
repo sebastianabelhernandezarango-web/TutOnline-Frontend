@@ -1,15 +1,16 @@
 import { useNavigate } from "react-router-dom";
 import type { Dispatch, SetStateAction } from "react";
+import type { User } from "../types/user";   // ✅ IMPORTA EL TIPO REAL DE USUARIO
 import "../Styles/LandingPage.css";
 import lupa from "../Img/icons/Lupa.png";
 import mundo from "../Img/icons/alrededor-del-mundo.png";
 import libros from "../Img/icons/pila-de-libros.png";
 
-// Props tipadas
 interface LandingPageProps {
-  user: { name: string } | null;
-  setShowLogin: Dispatch<SetStateAction<boolean>>; // ✅ agregada
+  user: User | null;     // ✅ AHORA ESTÁ CORRECTO
+  setShowLogin: Dispatch<SetStateAction<boolean>>;
 }
+
 
 function LandingPage({ user, setShowLogin }: LandingPageProps) {
   const navigate = useNavigate();
