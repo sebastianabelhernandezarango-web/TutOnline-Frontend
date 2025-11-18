@@ -2,18 +2,17 @@ import { Link } from "react-router-dom";
 import { Button } from "react-bootstrap";
 import ModalLogin from "../context/ModalLogin";
 import ModalRegister from "../context/ModalRegister";
-import IAChatWidget from "../components/AIChatWidget";
-import type { User } from "../context/ModalLogin"; // <-- tipo correcto
-
+import IAChatWidget from "../components/AIChatWidget"; // <-- IMPORT CORRECTO
+ 
 interface NavbarProps {
-  user: User | null; // <--- usar User completo
-  setUser: React.Dispatch<React.SetStateAction<User | null>>; // <--- ahora compatible
+  user: { name: string } | null;
+  setUser: React.Dispatch<React.SetStateAction<{ name: string } | null>>;
   showLogin: boolean;
   setShowLogin: React.Dispatch<React.SetStateAction<boolean>>;
   showRegister: boolean;
   setShowRegister: React.Dispatch<React.SetStateAction<boolean>>;
 }
-
+ 
 function Navbar({
   user,
   setUser,
@@ -23,7 +22,7 @@ function Navbar({
   setShowRegister,
 }: NavbarProps) {
   const handleLogout = () => setUser(null);
-
+ 
   return (
     <>
       <nav className="navbar navbar-expand-lg navbar-light bg-light shadow-sm py-3">
@@ -34,17 +33,23 @@ function Navbar({
           <Link to="/" className="navbar-brand fw-bold fs-4 text-primary">
             TutOnline
           </Link>
-
+ 
           {!user ? (
             <div className="d-flex align-items-center gap-4">
               <a href="#como-funciona" className="nav-link">
                 Cómo funciona
               </a>
               <div className="d-flex gap-2">
-                <Button variant="outline-primary" onClick={() => setShowLogin(true)}>
+                <Button
+                  variant="outline-primary"
+                  onClick={() => setShowLogin(true)}
+                >
                   Iniciar sesión
                 </Button>
-                <Button variant="primary" onClick={() => setShowRegister(true)}>
+                <Button
+                  variant="primary"
+                  onClick={() => setShowRegister(true)}
+                >
                   Registrarse
                 </Button>
               </div>
@@ -64,20 +69,20 @@ function Navbar({
           )}
         </div>
       </nav>
-
-      {/* Asistente de IA siempre visible */}
+ 
+      {/* Asistente de IA SIEMPRE visible */}
       <IAChatWidget />
-
-      {/* Modales */}
+ 
+      {/* Modales conectados entre sí */}
       <ModalLogin
         show={showLogin}
         setShow={setShowLogin}
         setShowRegister={setShowRegister}
-        setUser={setUser} // <-- ahora tipo correcto
+        setUser={setUser}
       />
       <ModalRegister show={showRegister} setShow={setShowRegister} />
     </>
   );
 }
-
+ 
 export default Navbar;
