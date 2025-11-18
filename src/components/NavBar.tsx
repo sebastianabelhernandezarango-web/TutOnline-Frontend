@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
 import { Button } from "react-bootstrap";
 import ModalLogin from "../context/ModalLogin";
+import type { User } from "../context/ModalLogin";
 import ModalRegister from "../context/ModalRegister";
-import IAChatWidget from "../components/AIChatWidget"; // <-- IMPORT CORRECTO
+import IAChatWidget from "../components/AIChatWidget";
  
 interface NavbarProps {
-  user: { name: string } | null;
-  setUser: React.Dispatch<React.SetStateAction<{ name: string } | null>>;
+  user: User | null;
+  setUser: React.Dispatch<React.SetStateAction<User | null>>;
   showLogin: boolean;
   setShowLogin: React.Dispatch<React.SetStateAction<boolean>>;
   showRegister: boolean;
@@ -70,10 +71,10 @@ function Navbar({
         </div>
       </nav>
  
-      {/* Asistente de IA SIEMPRE visible */}
+      {/* Chat IA */}
       <IAChatWidget />
  
-      {/* Modales conectados entre sí */}
+      {/* Modales */}
       <ModalLogin
         show={showLogin}
         setShow={setShowLogin}

@@ -7,31 +7,31 @@ import MapasTutores from "./Pages/MapasTutores";
 import Reserva from "./Pages/Reserva";
 import PerfilTutor from "./Pages/PerfilTutor";
 import Dashboard from "./Pages/dashboard";
-import type { User } from "./context/ModalLogin"; // <--- usa el tipo original
-
+ 
+import type { User } from "./context/ModalLogin";
+ 
 function App() {
-  // Aseguramos que user use el tipo exacto de ModalLogin
   const [user, setUser] = useState<User | null>(null);
   const [showLogin, setShowLogin] = useState(false);
   const [showRegister, setShowRegister] = useState(false);
-
+ 
   return (
     <Router>
       <Navbar
         user={user}
-        setUser={setUser}   // ahora es compatible
+        setUser={setUser}
         showLogin={showLogin}
         setShowLogin={setShowLogin}
         showRegister={showRegister}
         setShowRegister={setShowRegister}
       />
-
+ 
       <Routes>
         <Route
           path="/"
           element={<LandingPage user={user} setShowLogin={setShowLogin} />}
         />
-
+ 
         {user && (
           <>
             <Route path="/dashboard" element={<Dashboard user={user} />} />
@@ -45,6 +45,5 @@ function App() {
     </Router>
   );
 }
-
+ 
 export default App;
-
